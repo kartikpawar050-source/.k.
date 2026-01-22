@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Akshita 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ffd6e8, #fff1f7);
+      overflow-x: hidden;
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 40px;
+      font-size: 3rem;
+      color: #ff4f9a;
+    }
+
+    p {
+      max-width: 700px;
+      margin: 20px auto;
+      font-size: 1.1rem;
+      color: #444;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      padding: 30px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    footer {
+      margin: 40px 0 20px;
+      color: #777;
+    }
+
+    /* Balloons */
+    .balloon {
+      position: fixed;
+      bottom: -150px;
+      width: 60px;
+      height: 80px;
+      background: pink;
+      border-radius: 50% 50% 50% 50%;
+      animation: floatUp linear infinite;
+      opacity: 0.8;
+      z-index: 0;
+    }
+
+    .balloon::after {
+      content: '';
+      position: absolute;
+      width: 2px;
+      height: 40px;
+      background: #aaa;
+      left: 50%;
+      top: 80px;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); }
+      to { transform: translateY(-120vh); }
+    }
+
+    audio {
+      display: none;
+    }
+  @keyframes fall {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(110vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎉 Happy Birthday Akshita 🎂💖</h1>
+
+  <p>
+    From childhood memories to growing up together — every moment with you
+    is special. This little website is just a small way to say how important
+    you are and how much you are loved. 💕
+  </p>
+
+  <!-- Background Music -->
+  <audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Gallery -->
+  <!-- Animated Slideshow -->
+  <div id="slideshow" style="max-width:350px;margin:40px auto;position:relative;">
+    <img class="slide" src="image1.jpg" />
+    <img class="slide" src="image2.jpg" />
+    <img class="slide" src="image3.jpg" />
+    <img class="slide" src="image4.jpg" />
+    <img class="slide" src="image5.jpg" />
+    <img class="slide" src="image6.jpg" />
+    <img class="slide" src="image7.jpg" />
+    <img class="slide" src="image8.jpg" />
+  </div>
+
+  <style>
+    .slide {
+      width: 100%;
+      border-radius: 20px;
+      position: absolute;
+      left: 0;
+      top: 0;
+      opacity: 0;
+      transform: scale(1.05);
+      transition: opacity 1.2s ease-in-out, transform 2.5s ease-in-out;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    }
+    .slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .slide.active { opacity: 1; }
+  </style>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    let current = 0;
+    slides[current].classList.add('active');
+
+    setInterval(() => {
+      slides[current].classList.remove('active');
+      current = (current + 1) % slides.length;
+      slides[current].classList.add('active');
+    }, 2500);
+  </script>
+
+  <footer>
+    Made with 💗 just for Akshita
+  </footer>
+
+  <!-- Surprise Button -->
+  <button id="surpriseBtn" style="padding:14px 28px;border:none;border-radius:30px;background:#ff4f9a;color:white;font-size:1rem;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,0.2);">🎁 Tap for a Surprise</button>
+
+  <!-- Hidden Message -->
+  <div id="surprise" style="display:none;margin:30px auto;max-width:700px;font-size:1.2rem;color:#333;background:white;padding:25px;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,0.15);">
+    Akshita, you are sunshine in human form 🌸
+    May this year give you endless smiles, big dreams, and moments worth remembering forever.
+    Never forget how special you are. 💗
+  </div>
+
+  <!-- Countdown -->
+  <h2 id="countdown" style="margin-top:30px;color:#b5179e;"></h2>
+
+  <!-- Animations -->
+  <script>
+    // Balloons
+    const colors = ['#ff4f9a', '#ffb703', '#8ecae6', '#b5179e', '#ff8fab'];
+    for (let i = 0; i < 20; i++) {
+      const balloon = document.createElement('div');
+      balloon.className = 'balloon';
+      balloon.style.left = Math.random() * 100 + 'vw';
+      balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+      balloon.style.animationDuration = 8 + Math.random() * 6 + 's';
+      document.body.appendChild(balloon);
+    }
+
+    // Heart rain
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.innerHTML = '💖';
+      heart.style.position = 'fixed';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.top = '-20px';
+      heart.style.fontSize = '24px';
+      heart.style.animation = 'fall 5s linear';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }, 600);
+
+    // Surprise button
+    document.getElementById('surpriseBtn').onclick = () => {
+      document.getElementById('surprise').style.display = 'block';
+      document.getElementById('surpriseBtn').style.display = 'none';
+    };
+
+    // Countdown (set birthday date here)
+    const birthday = new Date('2026-01-23');
+    const countdownEl = document.getElementById('countdown');
+    setInterval(() => {
+      const now = new Date();
+      const diff = birthday - now;
+      if (diff > 0) {
+        const d = Math.floor(diff / (1000*60*60*24));
+        countdownEl.innerText = `⏳ ${d} days to go for your special day!`;
+      } else {
+        countdownEl.innerText = '🎉 It’s your birthday today Akshita! 🎂';
+      }
+    }, 1000);
+  </script>
+
+</body>
+</html>
